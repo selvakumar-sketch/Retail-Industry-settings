@@ -1,0 +1,623 @@
+/* ==========================================================================
+   Retail Statuses & Custom Fields — Talkdesk Cobalt Design System Stylesheet
+   Built on official Cobalt tokens (--neutral-*, --primary-*, --info-*,
+   --success-*, --warning-*, --error-*, --spacing-*, --border-radius-*,
+   --shadow-*) and authentic .co-* component classes from @talkdesk/cobalt-css-*.
+   Follows Talkdesk/cobalt-docs `recipes/detail-page.tsx` layout structure.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--color-background, #ffffff);
+  color: var(--text-default, #1c2023);
+  font-family: var(--font-family, Roboto, -apple-system, BlinkMacSystemFont, sans-serif);
+  font-size: 14px;
+  line-height: 20px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.co-icon {
+  font-family: "TD-Icons", "Material-Icons-TD" !important;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+/* Visually hidden input for Cobalt React Aria Checkbox / Toggle / Radio patterns */
+.co-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Button-as-Link reset so <Link onPress={...}> renders as accessible button */
+button.co-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+button.co-link:hover,
+a.co-link:hover {
+  color: var(--primary-10, #4600a6);
+}
+
+button.co-link.co-link--danger,
+a.co-link.co-link--danger {
+  color: var(--error-11, var(--red-9, #db362a));
+}
+
+/* Button-as-Tab reset so <Tab> works cleanly without full-page navigation */
+button.co-tab {
+  background: none;
+  border: 0;
+  padding: 0;
+  max-width: none;
+  font-family: inherit;
+}
+
+.co-tag {
+  gap: 4px;
+  max-width: none;
+}
+
+.co-tag__prefix {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Native CSS hover/focus fallbacks alongside React Aria data-* attributes */
+.co-selection-group__option:hover:not([data-selected]):not([data-disabled]) {
+  background-color: var(--secondary-2, #fafafa);
+}
+
+.co-selection-group__option:focus-visible {
+  z-index: 20;
+  outline: 2px solid var(--border-focus-color, var(--primary-8, #a794ff));
+  outline-offset: -1px;
+}
+
+.co-text-input__group:hover,
+.co-search-input__group:hover,
+.co-dropdown-trigger:hover:not([data-disabled]) {
+  --input-border-color: var(--input-hover-border-color, var(--neutral-7));
+}
+
+.co-text-input__group:focus-within,
+.co-search-input__group:focus-within {
+  outline: 2px solid var(--border-focus-color, var(--primary-8, #a794ff));
+  outline-offset: -1px;
+}
+
+.co-dropdown-trigger:focus-within {
+  box-shadow: 0 0 0 2px var(--border-focus-color, var(--primary-8, #a794ff));
+}
+
+.co-dropdown-item:hover .co-dropdown-item__content {
+  background-color: var(--neutral-3, #eef0f2);
+}
+
+.co-dropdown-item[data-selected] .co-dropdown-item__content {
+  background-color: var(--primary-3, #f2f0ff);
+  color: var(--primary-12, #331e6b);
+  font-weight: 500;
+}
+
+.co-search-input__clear-button {
+  background: none;
+  border: 0;
+  padding: 2px;
+  margin-inline-start: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-description);
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.co-search-input__clear-button:hover {
+  background-color: var(--neutral-3);
+  color: var(--text-default);
+}
+
+/* Cobalt Toggle focus-within keyboard ring */
+.co-toggle__button:focus-within .co-toggle__track {
+  box-shadow: 0 0 0 2px var(--border-focus-color, var(--primary-8, #a794ff));
+}
+
+/* ==========================================================================
+   Talkdesk Workspace Shell + Detail Page Layout Recipe
+   ========================================================================== */
+.rsf-shell {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--color-background, #ffffff);
+  color: var(--text-default, #1c2023);
+}
+
+.rsf-titlebar {
+  height: 40px;
+  flex: none;
+  background-color: var(--purple-9, #5405bd);
+  color: var(--purple-contrast, #ffffff);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 16px;
+}
+
+.rsf-titlebar__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.rsf-titlebar__search {
+  background-color: rgba(255, 255, 255, 0.16);
+  border-radius: 500px;
+  padding: 4px 14px;
+  font-size: 12px;
+  min-width: 240px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.rsf-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.rsf-dock {
+  width: 56px;
+  flex: none;
+  background-color: var(--color-background, #ffffff);
+  border-inline-end: 1px solid var(--neutral-4, #e6e9eb);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  color: var(--neutral-11, #5f6568);
+}
+
+.rsf-dock__btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--neutral-11, #5f6568);
+}
+
+.rsf-dock__btn--active {
+  background-color: var(--primary-3, #f2f0ff);
+  color: var(--primary-11, #5405bd);
+}
+
+.rsf-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  background-color: var(--color-background, #ffffff);
+  position: relative;
+}
+
+/* Centred content container inside Detail Page recipe */
+.rsf-content-wrap {
+  max-width: 1040px;
+  width: 100%;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Summary / Detail-Page Group layout (matches COLUMN_WIDTH = 360 in detail-page.tsx) */
+.rsf-detail-columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.rsf-detail-group {
+  width: 360px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Needs Your Attention task rows inside Cobalt Card */
+.rsf-task-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 14px 20px;
+  border-top: 1px solid var(--neutral-4, #e6e9eb);
+}
+
+.rsf-task-row:first-of-type {
+  border-top: 0;
+}
+
+/* Cobalt Accordion overrides for rich multi-line settings headers */
+.rsf-accordion-card {
+  overflow: hidden;
+}
+
+.co-accordion.rsf-accordion {
+  border-bottom: 1px solid var(--neutral-4, #e6e9eb);
+}
+
+.co-accordion.rsf-accordion:last-child {
+  border-bottom: none;
+}
+
+.co-accordion.rsf-accordion > .co-accordion__heading {
+  margin: 0;
+}
+
+.co-accordion.rsf-accordion > .co-accordion__heading > .co-accordion__header {
+  padding: 16px 20px;
+  gap: 16px;
+  align-items: center;
+}
+
+.co-accordion.rsf-accordion[data-expanded] > .co-accordion__heading > .co-accordion__header {
+  background-color: var(--neutral-2, #f8f9fa);
+  box-shadow: inset 3px 0 0 var(--primary-9, #5405bd);
+}
+
+.co-accordion.rsf-accordion > .co-accordion__panel > .co-accordion__content {
+  padding: 16px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background-color: var(--color-background, #ffffff);
+  border-top: 1px solid var(--neutral-3, #eef0f2);
+}
+
+/* Cobalt Matrix Table alignment for 3 page Toggle columns */
+.rsf-matrix-head {
+  background-color: var(--neutral-2, #f8f9fa);
+  border-top: 1px solid var(--neutral-4, #e6e9eb);
+  border-bottom: 1px solid var(--neutral-4, #e6e9eb);
+}
+
+.rsf-matrix-row {
+  align-items: center;
+  transition: background-color 0.12s ease;
+}
+
+.rsf-matrix-row:hover {
+  background-color: var(--neutral-1, #fcfcfd);
+}
+
+.rsf-matrix-row--dim {
+  opacity: 0.72;
+}
+
+.rsf-col-main {
+  flex: 1 1 260px;
+  padding: 12px 12px 12px 16px !important;
+}
+
+.rsf-col-toggle {
+  flex: 0 0 124px;
+  padding: 12px 8px !important;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.rsf-col-action {
+  flex: 0 0 116px;
+  padding: 12px 16px 12px 8px !important;
+  display: flex !important;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.rsf-mobile-col-label {
+  display: none;
+  font-size: 12px;
+  color: var(--text-description, #5f6568);
+  margin-bottom: 4px;
+}
+
+/* Monospace code token chip */
+.rsf-code {
+  font-family: var(--font-family-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace);
+  font-size: 12px;
+  line-height: 18px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background-color: var(--neutral-3, #eef0f2);
+  color: var(--neutral-12, #1c2023);
+  overflow-wrap: anywhere;
+}
+
+/* Page-by-page cross-reference summary box */
+.rsf-uses-box {
+  background-color: var(--neutral-2, #f8f9fa);
+  border: 1px solid var(--neutral-4, #e6e9eb);
+  border-radius: 6px;
+  padding: 12px 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px 24px;
+}
+
+/* Toggle row list inside Page-by-page accordions */
+.rsf-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--neutral-4, #e6e9eb);
+}
+
+.rsf-toggle-row:first-child {
+  border-top: 0;
+}
+
+/* Empty state widget */
+.rsf-empty {
+  border: 1px dashed var(--neutral-6, #cfd5d8);
+  background-color: var(--neutral-1, #fcfcfd);
+  border-radius: 8px;
+  padding: 24px 16px;
+  text-align: center;
+  color: var(--text-description, #5f6568);
+}
+
+/* Prototype Simulation Controls bar */
+.rsf-proto-bar {
+  border: 1px dashed var(--purple-6, #d1c8ff);
+  background-color: var(--purple-1, #fcfbff);
+  border-radius: 8px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  flex-wrap: wrap;
+}
+
+/* Side Panel inner structure (@talkdesk/cobalt-react-panel) */
+.rsf-panel-header {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--neutral-4, #e6e9eb);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex: none;
+}
+
+.rsf-panel-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rsf-panel-footer {
+  padding: 14px 24px;
+  border-top: 1px solid var(--neutral-4, #e6e9eb);
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex: none;
+  background-color: var(--color-background, #ffffff);
+}
+
+.rsf-two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+.rsf-val-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 12px 0;
+  border-top: 1px solid var(--neutral-4, #e6e9eb);
+}
+
+.rsf-val-row:first-of-type {
+  border-top: 0;
+}
+
+.rsf-contact-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--neutral-5, #dee2e4);
+  border-radius: 6px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.rsf-contact-card:hover {
+  border-color: var(--primary-8, #a794ff);
+  background-color: var(--neutral-1, #fcfcfd);
+}
+
+.rsf-contact-card--selected {
+  border-color: var(--primary-9, #5405bd);
+  background-color: var(--primary-2, #f9f8ff);
+}
+
+/* Floating Toast Notification (@talkdesk/cobalt-marketplace-react-toaster + Message) */
+.rsf-toaster {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 2200;
+  width: max-content;
+  max-width: min(560px, calc(100vw - 32px));
+  box-shadow: 0 8px 24px rgba(28, 32, 35, 0.2);
+  border-radius: 6px;
+}
+
+/* Portal Floating Layers (Dropdown, Tooltip) */
+.co-dropdown-popover.rsf-portal-layer {
+  background-color: var(--color-background, #ffffff);
+  border: 1px solid var(--neutral-5, #dee2e4);
+  box-shadow: 0 6px 20px rgba(28, 32, 35, 0.16), 0 1px 4px rgba(28, 32, 35, 0.08);
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   Developer Handoff Inspector Mode
+   ========================================================================== */
+[data-handoff-mode="true"] [data-cobalt-component] {
+  outline: 1px dashed var(--purple-8, #a794ff);
+  outline-offset: 2px;
+}
+
+[data-handoff-mode="true"] [data-cobalt-component]:hover {
+  outline: 2px solid var(--purple-9, #5405bd);
+  background-color: rgba(84, 5, 189, 0.02);
+}
+
+.rsf-handoff-bar {
+  background-color: var(--purple-2, #f9f8ff);
+  border-bottom: 1px solid var(--purple-5, #ded8ff);
+  padding: 8px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--purple-12, #331e6b);
+  flex: none;
+}
+
+.rsf-spec-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-family-mono, monospace);
+  font-size: 11px;
+  line-height: 16px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: var(--purple-3, #f2f0ff);
+  color: var(--purple-12, #331e6b);
+  border: 1px solid var(--purple-6, #d1c8ff);
+  white-space: nowrap;
+}
+
+.rsf-code-block {
+  background-color: var(--neutral-12, #1c2023);
+  color: #f8f9fa;
+  font-family: var(--font-family-mono, monospace);
+  font-size: 12px;
+  line-height: 18px;
+  padding: 12px 16px;
+  border-radius: 6px;
+  overflow-x: auto;
+  margin: 0;
+  white-space: pre;
+}
+
+@media (max-width: 760px) {
+  .rsf-dock,
+  .rsf-titlebar__search {
+    display: none !important;
+  }
+  .rsf-content-wrap {
+    padding: 16px;
+  }
+  .rsf-detail-group {
+    width: 100%;
+  }
+  .rsf-matrix-head {
+    display: none !important;
+  }
+  .co-table__row.rsf-matrix-row {
+    flex-wrap: wrap;
+    padding: 12px 16px;
+    gap: 10px 8px;
+  }
+  .rsf-col-main {
+    flex: 1 1 100%;
+    padding: 0 !important;
+  }
+  .rsf-col-toggle {
+    flex: 1 1 30%;
+    align-items: flex-start;
+    padding: 4px 0 !important;
+  }
+  .rsf-col-action {
+    flex: 1 1 100%;
+    justify-content: flex-start;
+    padding: 4px 0 0 !important;
+  }
+  .rsf-mobile-col-label {
+    display: block;
+  }
+  .rsf-two-col,
+  .rsf-val-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
